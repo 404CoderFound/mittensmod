@@ -1,0 +1,69 @@
+plugins {
+    id 'fabric-loom' version '1.9.2'
+}
+
+group = 'dev.mittens'
+version = '1.0.0-alpha.1'
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    gametest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        mittens {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        mittens_gametest {
+            sourceSet sourceSets.gametest
+        }
+    }
+    runs {
+        gametest {
+            server()
+            name 'Mittens Game Tests'
+            source sourceSets.gametest
+            runDir 'build/gametest'
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file('gametest.xml').get().asFile}"
+        }
+    }
+}
+
+sourceSets.main.java.srcDir 'vendor/chesslib/java'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+tasks.named('test') { useJUnitPlatform() }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+jar {
+    from('LICENSE')
+    from('vendor/chesslib/LICENSE') { rename { 'LICENSE-chesslib' } }
+}
