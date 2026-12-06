@@ -1,0 +1,14 @@
+{
+  "clock": {
+    "subtitle": "subtitles.mittens.clock",
+    "sounds": [
+      "mittens:clock"
+    ]
+  },
+  "piece": {
+    "subtitle": "subtitles.mittens.piece",
+    "sounds": [
+      "mittens:piece"
+    ]
+  }
+}

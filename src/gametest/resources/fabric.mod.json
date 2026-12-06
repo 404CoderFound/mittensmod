@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "mittens_gametest",
+  "version": "1.0.0",
+  "name": "Mittens Game Tests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": ["dev.mittens.story.MittensGameTests"]
+  },
+  "depends": {
+    "mittens": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

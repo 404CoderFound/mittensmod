@@ -1,0 +1,7 @@
+{
+  "entity.mittens.mittens": "Mittens",
+  "block.mittens.chess_table": "Chess Table",
+  "item.mittens.wooden_pawn": "Wooden Pawn",
+  "subtitles.mittens.piece": "Chess piece placed",
+  "subtitles.mittens.clock": "Chess clock ticks"
+}
